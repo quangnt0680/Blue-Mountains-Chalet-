@@ -195,6 +195,18 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
 .book-grid:has(.hosp-slot > *) .hosp-pending{display:none}
 .hosp-pending{background:var(--mist);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px);display:grid;gap:14px;align-content:start;justify-items:start}
 .hosp-pending h3{font-size:24px}
+.book-right{min-width:0;display:grid;gap:18px;align-content:start}
+.rules-gate{background:var(--mist);border-radius:var(--r-lg);padding:clamp(18px,3vw,28px);display:grid;gap:10px}
+.rules-gate h3{font-size:22px}
+.rules-gate ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.rules-more{font-size:14px;color:var(--ink-soft)}
+.rules-check{display:flex;gap:12px;align-items:flex-start;margin-top:6px;padding:14px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-sm);font-weight:600;cursor:pointer}
+.rules-check input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--bay)}
+.book-right.rules-ok .rules-check{border-color:var(--bay)}
+.gate-note{font-weight:600;color:var(--bay);margin:0}
+.book-right.rules-ok .gate-note{display:none}
+.book-right:not(.rules-ok) .hosp-slot{opacity:.35;pointer-events:none;user-select:none}
+.hosp-slot{transition:opacity .2s}
 .hero-cta{margin-top:26px}
 .hosp-slot iframe{width:100%;min-height:900px;border:0}
 </style>
@@ -377,6 +389,28 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
         <p class="rates-note">Prices in Canadian dollars.</p>
       </div>
 
+      <div class="book-right" id="book-right">
+      <div class="rules-gate">
+        <h3>Before you choose dates</h3>
+        <p>Please confirm you've read our house rules:</p>
+        <ul>
+          <li>Maximum 16 guests, including children. The Town of The Blue Mountains fines $500 to $1,000.</li>
+          <li>No parties or events. Quiet hours start at 10 pm.</li>
+          <li>No shoes inside.</li>
+          <li>Hot tub hours are 7 am to 11 pm. Put the cover back on after each use.</li>
+          <li>Fire pit: dry, seasoned firewood only. Never leave it unattended, put it out fully with water, and don't use it on windy days.</li>
+          <li>Up to 2 pets, $100 each, added to your booking.</li>
+          <li>Winter tires are required from roughly December to April.</li>
+          <li>A refundable $1,000 damage deposit applies.</li>
+        </ul>
+        <p class="rules-more">See all details under <a href="#faq">Good to know</a>.</p>
+        <label class="rules-check" for="rules-ok">
+          <input type="checkbox" id="rules-ok" />
+          <span>I have read and agree to the house rules and the cancellation policy.</span>
+        </label>
+      </div>
+      <p class="gate-note" id="gate-note">Tick the box above to choose your dates and book.</p>
+
       <!-- ============================================================
            HOSPITABLE BOOKING WIDGET
            In Hospitable: Direct > Website > your self-hosted site >
@@ -399,6 +433,7 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
         <h3>Online booking opens soon</h3>
         <p>To book now, email us your dates and number of guests at <strong>scenicblue167@gmail.com</strong> and we'll reply with your total.</p>
         <a class="btn btn-quiet" href="mailto:scenicblue167@gmail.com?subject=Booking%20request">Email us</a>
+      </div>
       </div>
     </div>
   </section>
@@ -457,6 +492,13 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
 </dialog>
 
 <script>
+// House rules: the booking calendar unlocks once the guest ticks the box.
+(function () {
+  var box = document.getElementById("rules-ok"), right = document.getElementById("book-right"), slot = document.getElementById("hospitable-booking");
+  function sync() { var ok = box.checked; right.classList.toggle("rules-ok", ok); slot.inert = !ok; }
+  box.addEventListener("change", sync); sync();
+})();
+
 // Hospitable's script to size its booking frame to its content.
 window.addEventListener("message", function (event) {
   if (event.data && event.data.iframeHeight) {
