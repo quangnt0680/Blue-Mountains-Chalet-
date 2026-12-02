@@ -196,17 +196,6 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
 .hosp-pending{background:var(--mist);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px);display:grid;gap:14px;align-content:start;justify-items:start}
 .hosp-pending h3{font-size:24px}
 .book-right{min-width:0;display:grid;gap:18px;align-content:start}
-.rules-gate{background:var(--mist);border-radius:var(--r-lg);padding:clamp(18px,3vw,28px);display:grid;gap:10px}
-.rules-gate h3{font-size:22px}
-.rules-gate ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
-.rules-more{font-size:14px;color:var(--ink-soft)}
-.rules-check{display:flex;gap:12px;align-items:flex-start;margin-top:6px;padding:14px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-sm);font-weight:600;cursor:pointer}
-.rules-check input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--bay)}
-.book-right.rules-ok .rules-check{border-color:var(--bay)}
-.gate-note{font-weight:600;color:var(--bay);margin:0}
-.book-right.rules-ok .gate-note{display:none}
-.book-right:not(.rules-ok) .hosp-slot{opacity:.35;pointer-events:none;user-select:none}
-.hosp-slot{transition:opacity .2s}
 .hero-cta{margin-top:26px}
 .hosp-slot iframe{width:100%;min-height:900px;border:0}
 </style>
@@ -249,7 +238,7 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
       <div>
         <h2>Book with us directly</h2>
         <p class="lede">It's the same chalet you'll find on Airbnb, booked straight with the owners instead.</p>
-        <a class="btn btn-quiet" href="https://www.airbnb.ca/h/scenicchalet" rel="noopener">Read our 93 reviews on Airbnb</a>
+        <a class="btn btn-quiet" href="https://www.airbnb.ca/h/scenicchalet" rel="noopener">Read our reviews on Airbnb</a>
       </div>
       <ul>
         <li><strong>No booking-site service fee</strong><span>You pay the price for your dates and the cleaning fee, with no service fee on top.</span></li>
@@ -383,33 +372,12 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
           <li>Your total includes the cleaning fee and all linens and towels.</li>
           <li>No booking-site service fee.</li>
           <li>Minimum stay of 2 nights.</li>
-          <li>A refundable damage deposit of $1,000.</li>
           <li>Full refund if you cancel at least 30 days before check-in.</li>
         </ul>
         <p class="rates-note">Prices in Canadian dollars.</p>
       </div>
 
       <div class="book-right" id="book-right">
-      <div class="rules-gate">
-        <h3>Before you choose dates</h3>
-        <p>Please confirm you've read our house rules:</p>
-        <ul>
-          <li>Maximum 16 guests, including children. The Town of The Blue Mountains fines $500 to $1,000.</li>
-          <li>No parties or events. Quiet hours start at 10 pm.</li>
-          <li>No shoes inside.</li>
-          <li>Hot tub hours are 7 am to 11 pm. Put the cover back on after each use.</li>
-          <li>Fire pit: dry, seasoned firewood only. Never leave it unattended, put it out fully with water, and don't use it on windy days.</li>
-          <li>Up to 2 pets, $100 each, added to your booking.</li>
-          <li>Winter tires are required from roughly December to April.</li>
-          <li>A refundable $1,000 damage deposit applies.</li>
-        </ul>
-        <p class="rules-more">See all details under <a href="#faq">Good to know</a>.</p>
-        <label class="rules-check" for="rules-ok">
-          <input type="checkbox" id="rules-ok" />
-          <span>I have read and agree to the house rules and the cancellation policy.</span>
-        </label>
-      </div>
-      <p class="gate-note" id="gate-note">Tick the box above to choose your dates and book.</p>
 
       <!-- ============================================================
            HOSPITABLE BOOKING WIDGET
@@ -454,7 +422,6 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
         <details><summary>What are check-in and check-out times?</summary><p>Check-in is from 4:00 PM and check-out is by 11:00 AM. Check-in is self-serve with a keypad, and we send the code before you arrive.</p></details>
         <details><summary>Is there a minimum stay?</summary><p>Yes, the minimum stay is 2 nights.</p></details>
         <details><summary>How does payment work?</summary><p>You pay securely online when you book. Your confirmation email shows the full amount and the cancellation policy.</p></details>
-        <details><summary>Is there a damage deposit?</summary><p>Yes, a refundable damage deposit of $1,000. The day before you arrive, we'll send you a secure Stripe link that places a $1,000 hold on your card. Your card isn't charged. We release the hold after checkout once we've checked the home, and your bank may take a few days to show it as released.</p></details>
         <details><summary>What is the cancellation policy?</summary><p>Cancel at least 30 days before check-in for a full refund. Cancel 14 to 29 days before check-in for a 50% refund. Cancellations less than 14 days before check-in aren&#39;t refunded. If you book at least 14 days before check-in, you can also cancel within 24 hours of your booking being accepted for a full refund. The policy is also shown at checkout, before you pay.</p></details>
         <details><summary>How many people can stay?</summary><p>Up to 16 guests, including children. The Town of The Blue Mountains enforces this limit, with fines of $500 to $1,000.</p></details>
         <details><summary>Can we bring a pet?</summary><p>Yes, up to 2 pets. There's a $100 pet cleaning fee per booking, and pets need to be added to your booking.</p></details>
@@ -492,13 +459,6 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
 </dialog>
 
 <script>
-// House rules: the booking calendar unlocks once the guest ticks the box.
-(function () {
-  var box = document.getElementById("rules-ok"), right = document.getElementById("book-right"), slot = document.getElementById("hospitable-booking");
-  function sync() { var ok = box.checked; right.classList.toggle("rules-ok", ok); slot.inert = !ok; }
-  box.addEventListener("change", sync); sync();
-})();
-
 // Hospitable's script to size its booking frame to its content.
 window.addEventListener("message", function (event) {
   if (event.data && event.data.iframeHeight) {
