@@ -408,9 +408,9 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
 
   <div class="reviews">
     <div class="wrap">
-      <h2>Rated 4.75 by 93 guests</h2>
+      <h2>Rated <span id="rv-rating">4.75</span> by <span id="rv-count">93</span> guests</h2>
       <p>Our reviews live on Airbnb, where every one comes from a verified stay.</p>
-      <div class="score"><div><strong>4.9</strong><span>Check-in</span></div><div><strong>4.9</strong><span>Communication</span></div><div><strong>4.9</strong><span>Location</span></div><div><strong>4.7</strong><span>Accuracy</span></div></div>
+      <div class="score"><div><strong data-cat="checkin">4.9</strong><span>Check-in</span></div><div><strong data-cat="communication">4.9</strong><span>Communication</span></div><div><strong data-cat="location">4.9</strong><span>Location</span></div><div><strong data-cat="accuracy">4.7</strong><span>Accuracy</span></div></div>
       <a class="btn btn-quiet" href="https://www.airbnb.ca/h/scenicchalet" rel="noopener">Read the reviews on Airbnb</a>
     </div>
   </div>
@@ -459,6 +459,17 @@ dialog.lb p{color:#fff;text-align:center;margin-top:10px}
 </dialog>
 
 <script>
+// Review scores: kept up to date from Hospitable. If that fails, the numbers above stay as they are.
+fetch("/api/reviews").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  if (!d || !d.count || !d.rating) return;
+  document.getElementById("rv-rating").textContent = d.rating.toFixed(2);
+  document.getElementById("rv-count").textContent = d.count;
+  document.querySelectorAll("[data-cat]").forEach(function (el) {
+    var v = d.categories && d.categories[el.dataset.cat];
+    if (v) el.textContent = v.toFixed(1);
+  });
+}).catch(function () {});
+
 // Hospitable's script to size its booking frame to its content.
 window.addEventListener("message", function (event) {
   if (event.data && event.data.iframeHeight) {
